@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ product.name }} — Uzum Market
+{% endblock %}
+
+{% block content %}
+
+<div class="product-detail">
+
+    <div class="product-image-box">
+
+        <img
+            src="{{ product.image.url }}"
+            alt="{{ product.name }}"
+        >
+
+    </div>
+
+
+    <div class="product-info">
+
+        <div class="product-category">
+            {{ product.category.name }}
+        </div>
+
+        <h1>{{ product.name }}</h1>
+
+        <div class="product-rating">
+            ⭐ 4.8
+            <span>•</span>
+            120 reviews
+        </div>
+
+        <p class="product-description">
+            {{ product.description }}
+        </p>
+
+        <div class="product-stock">
+            {% if product.stock > 0 %}
+                🟢 In stock: {{ product.stock }}
+            {% else %}
+                🔴 Out of stock
+            {% endif %}
+        </div>
+
+        <div class="product-price">
+            {{ product.price }} сум
+        </div>
+
+
+        {% if request.user.is_authenticated %}
+
+            <div class="product-actions">
+
+                <a
+                    href="{% url 'add_cart' product.id %}"
+                    class="btn"
+                >
+                    🛒 Add to Cart
+                </a>
+
+                <a
+                    href="{% url 'add_favorite' product.id %}"
+                    class="btn favorite-btn"
+                >
+                    ❤️ Favorite
+                </a>
+
+                <a
+                    href="{% url 'buy_now' product.id %}"
+                    class="btn buy"
+                >
+                    ⚡ Buy Now
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="login-message">
+
+                <p>
+                    🔐 Log in to buy or add this product to favorites.
+                </p>
+
+                <a
+                    href="{% url 'login' %}"
+                    class="btn"
+                >
+                    Log In
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

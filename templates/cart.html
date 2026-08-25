@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <a href="{% url 'home' %}" class="back-home">
+        ← Back to Home
+    </a>
+
+    <h1>🛒 Cart</h1>
+
+    {% for item in cart.items.all %}
+
+        <div class="cart-item">
+
+            <img
+                src="{{ item.product.image.url }}"
+                alt="{{ item.product.name }}"
+                class="cart-image"
+            >
+
+            <div class="cart-info">
+
+                <h2>{{ item.product.name }}</h2>
+
+                <p>
+                    {{ item.product.price }} сум
+                </p>
+
+                <div class="quantity">
+
+                    <a href="{% url 'decrease_cart' item.id %}">
+                        −
+                    </a>
+
+                    <span>
+                        {{ item.quantity }}
+                    </span>
+
+                    <a href="{% url 'increase_cart' item.id %}">
+                        +
+                    </a>
+
+                </div>
+
+                <p>
+                    Item total:
+                    <b>
+                        {% widthratio item.product.price 1 item.quantity %}
+                        сум
+                    </b>
+                </p>
+
+                <a
+                    href="{% url 'remove_cart' item.id %}"
+                    class="remove-btn"
+                >
+                    🗑 Remove
+                </a>
+
+                <a
+                    href="{% url 'buy_now' item.product.id %}"
+                    class="buy-btn"
+                >
+                    ⚡ Buy
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <h2>Cart is empty</h2>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

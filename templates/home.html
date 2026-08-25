@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<section class="banner">
+    <img src="{% static 'images/banner1.jpg' %}" alt="Banner">
+</section>
+
+<section class="products">
+    {% for product in products %}
+        {% include 'components/product_card.html' %}
+    {% endfor %}
+</section>
+
+{% endblock %}

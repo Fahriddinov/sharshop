@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <a href="{% url 'home' %}" class="back-home">
+        ← Back to Home
+    </a>
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            {{ request.user.username|first|upper }}
+        </div>
+
+        <div class="profile-info">
+
+            <h1>{{ request.user.username }}</h1>
+
+            <p class="profile-email">
+                {{ request.user.email }}
+            </p>
+
+            <p class="profile-phone">
+                📱 {{ request.user.phone }}
+            </p>
+
+            {% if request.user.address %}
+                <p class="profile-address">
+                    📍 {{ request.user.address }}
+                </p>
+            {% endif %}
+
+        </div>
+
+        <a href="{% url 'logout' %}" class="logout-btn">
+            Log Out
+        </a>
+
+    </div>
+
+
+    <div class="profile-section">
+
+        <h2>📦 My Orders</h2>
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <div class="order-header">
+
+                    <h3>
+                        Order #{{ order.id }}
+                    </h3>
+
+                    <span class="order-status {{ order.status }}">
+                        {{ order.get_status_display }}
+                    </span>
+
+                </div>
+
+                <p>
+                    {{ order.created_at|date:"d.m.Y H:i" }}
+                </p>
+
+                {% for item in order.items.all %}
+
+                    <div class="order-product">
+
+                        <!-- <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}"> -->
+
+                        <div>
+
+                            <h4>
+                                {{ item.product.name }}
+                            </h4>
+
+                            <p>
+                                {{ item.quantity }} ×
+                                {{ item.price }} сум
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+                <h3>
+                    Total: {{ order.total_price }} сум
+                </h3>
+
+            </div>
+
+        {% empty %}
+
+    <p>You don't have any orders yet.</p>
+
+{% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

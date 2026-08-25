@@ -1,0 +1,83 @@
+<header>
+
+    <div class="logo">
+        Sharshop
+    </div>
+
+    <form
+        action="{% url 'search' %}"
+        method="GET"
+        class="search-form"
+    >
+
+    <input
+        type="text"
+        name="q"
+        placeholder="Search..."
+        value="{{ query }}"
+    >
+
+    <select name="sort">
+
+        <option value="">
+            Sort
+        </option>
+
+        <option value="price_low"
+            {% if sort == "price_low" %}selected{% endif %}
+        >
+            Price: Low → High
+        </option>
+
+        <option value="price_high"
+            {% if sort == "price_high" %}selected{% endif %}
+        >
+            Price: High → Low
+        </option>
+
+        <option value="newest"
+            {% if sort == "newest" %}selected{% endif %}
+        >
+            Newest
+        </option>
+
+    </select>
+
+    <button type="submit">
+        🔍 Search
+    </button>
+
+</form>
+    
+    </form>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        {% if request.user.is_authenticated %}
+
+        <a href="{% url 'favorites' %}">Favorites</a>
+        
+        <a href="{% url 'cart' %}">Cart</a>
+        
+        <a href="{% url 'profile' %}">Profile</a>
+        
+        {% else %}
+        
+        
+        {% endif %}
+
+        {% if request.user.is_authenticated %}
+
+        {% else %}
+
+        <a href="{% url 'login' %}">
+            Log In
+        </a>
+
+        {% endif %}
+
+    </nav>
+
+</header>

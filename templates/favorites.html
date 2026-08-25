@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page-container">
+
+    <a href="{% url 'home' %}" class="back-home">
+        ← Back to Home
+    </a>
+
+    <h1>❤️ Favorites</h1>
+
+    <div class="favorites-list">
+
+        {% for favorite in favorites %}
+
+            <div class="favorite-item">
+
+                <img
+                    src="{{ favorite.product.image.url }}"
+                    alt="{{ favorite.product.name }}"
+                    class="favorite-image"
+                >
+
+                <div>
+
+                    <h2>
+                        {{ favorite.product.name }}
+                    </h2>
+
+                    <p>
+                        {{ favorite.product.price }} сум
+                    </p>
+
+                    <a
+                        href="{% url 'product_detail' favorite.product.id %}"
+                        class="btn"
+                    >
+                        More
+                    </a>
+
+                    <a
+                        href="{% url 'remove_favorite' favorite.id %}"
+                        class="remove-btn"
+                    >
+                        🗑 Remove
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <h2>No favorites yet.</h2>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

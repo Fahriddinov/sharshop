@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<h2>Search: "{{ query }}"</h2>
+
+<div class="products">
+    {% for product in products %}
+        {% include 'components/product_card.html' %}
+    {% empty %}
+        <p>Nothing found.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
